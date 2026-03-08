@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/public/v2/users/1"
+  },
+  "response": {
+    "status": 200,
+    "body": "{\"id\": 1, \"name\": \"Mock User 96\", \"email\": \"mock@test.com\", \"gender\": \"male\", \"status\": \"active\"}",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

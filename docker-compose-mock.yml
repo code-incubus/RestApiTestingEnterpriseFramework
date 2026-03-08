@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  api-tests:
+    build: .
+    command: test -Dtest=MockTests
+    environment:
+      # BITNO: Ovde kažemo testovima da gađaju WireMock kontejner, a ne internet
+      - BASE_URL=http://mock-service:8080
+      - API_TOKEN=MOCK_TOKEN_123
+    volumes:
+      - ./target/allure-results:/app/target/allure-results
+    depends_on:
+      - mock-service
+      - allure
+
+  mock-service:
+    image: wiremock/wiremock:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mapiramo tvoj folder sa JSON fajlovima u kontejner
+      - ./wiremock:/home/wiremock
+
+  allure:
+    image: frankescobar/allure-docker-service
+    ports:
+      - "5051:5050" # Koristimo port 5051 za Mock izveštaje
+    volumes:
+      - ./target/allure-results:/app/allure-results
