@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # Tvoj API Framework
+  api-tests:
+    build: .
+    environment:
+      # Ovde mapiramo Env varijable
+      - BASE_URL=https://gorest.co.in/public/v2
+      - API_TOKEN=5a960e53c658f04cb...  # Tvoj pravi GoRest token
+      - AUTH_URL=http://mock-service:8080/oauth/token
+    depends_on:
+      - mock-service
+    volumes:
+      - ./target/allure-results:/app/target/allure-results
+
+  # WireMock koji služi kao pomoćni servis
+  mock-service:
+    image: wiremock/wiremock:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./wiremock:/home/wiremock
